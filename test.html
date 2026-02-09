@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ทดสอบ Coding | Coding Codex</title>
+
+<!-- CodeMirror -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/html-hint.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:monospace;
+}
+
+/* ===== ทั้งหน้า ===== */
+body{
+  height:100vh;
+  background:#2b2b2b;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* ===== navbar ===== */
+.navbar{
+  height:50px;
+  background:#1e1e1e;
+  display:flex;
+  align-items:center;
+  padding:0 16px;
+  flex-shrink:0;
+}
+.menu-btn{
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* ===== sidebar ===== */
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-220px;
+  width:220px;
+  height:100%;
+  background:#1e1e1e;
+  padding-top:60px;
+  transition:.3s;
+  z-index:10;
+}
+.sidebar.show{left:0;}
+.sidebar a{
+  display:block;
+  padding:14px 18px;
+  color:white;
+  text-decoration:none;
+}
+.sidebar a:hover{background:#333;}
+
+/* ===== main ===== */
+.main{
+  flex:1;
+  padding:12px;
+  display:flex;
+}
+
+/* ===== editor + result ===== */
+.editor-wrapper{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  background:#1f1f1f;
+  border-radius:16px;
+  overflow:hidden;
+}
+
+/* ===== toolbar ===== */
+.toolbar{
+  background:#181818;
+  padding:8px;
+  display:flex;
+  gap:8px;
+  border-bottom:1px solid #333;
+}
+.toolbar button{
+  background:#333;
+  color:white;
+  border:none;
+  padding:6px 14px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.toolbar button:hover{
+  background:#555;
+}
+
+/* editor */
+.editor-area{
+  flex:1;
+}
+
+/* result */
+.result-area{
+  flex:1;
+  border-top:1px solid #333;
+}
+
+iframe{
+  width:100%;
+  height:100%;
+  border:none;
+  background:#1f1f1f;
+}
+
+/* CodeMirror */
+.CodeMirror{
+  height:100%;
+  background:#1f1f1f;
+  color:white;
+  font-size:14px;
+}
+
+/* มือถือ */
+@media (max-width:768px){
+  .CodeMirror{
+    font-size:13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- sidebar -->
+<div class="sidebar" id="sidebar">
+  <a href="index.html">หน้าหลัก</a>
+  <a href="login.html">เข้าสู่ระบบ</a>
+  <a href="learn.html">เรียนรู้ Coding</a>
+  <a href="about.html">ผู้จัดทำ</a>
+</div>
+
+<!-- navbar -->
+<div class="navbar">
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</div>
+
+<!-- main -->
+<div class="main">
+  <div class="editor-wrapper">
+
+    <!-- toolbar -->
+    <div class="toolbar">
+      <button onclick="run()">Run</button>
+      <button onclick="clearCode()">Clear</button>
+    </div>
+
+    <!-- editor -->
+    <div class="editor-area">
+      <textarea id="code">
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Hello Coding Codex</h1>
+<p>ลองพิมพ์โค้ดดู</p>
+</body>
+</html>
+      </textarea>
+    </div>
+
+    <!-- result -->
+    <div class="result-area">
+      <iframe id="output"></iframe>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("show");
+}
+
+const editor = CodeMirror.fromTextArea(
+  document.getElementById("code"),
+  {
+    mode:"htmlmixed",
+    theme:"dracula",
+    lineNumbers:true,
+    autoCloseTags:true,
+    extraKeys:{
+      "Tab": cm => cm.showHint({completeSingle:false}),
+      "Ctrl-Space": "autocomplete"
+    }
+  }
+);
+
+const iframe = document.getElementById("output");
+
+function run(){
+  iframe.srcdoc = `
+    <style>
+      body{
+        margin:0;
+        padding:16px;
+        background:#1f1f1f;
+        color:white;
+        font-family:sans-serif;
+      }
+    </style>
+    ${editor.getValue()}
+  `;
+}
+
+function clearCode(){
+  editor.setValue("");
+  iframe.srcdoc = "";
+}
+
+run();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Codex</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:monospace;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px),
+    #0b0f14;
+  background-size:40px 40px;
+  color:#fff;
+}
+
+/* navbar */
+.navbar{
+  height:50px;
+  background:#000;
+  display:flex;
+  align-items:center;
+  padding:0 16px;
+}
+.menu-btn{
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* sidebar */
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-220px;
+  width:220px;
+  height:100%;
+  background:#111;
+  padding-top:60px;
+  transition:.3s;
+}
+.sidebar.show{
+  left:0;
+}
+.sidebar a{
+  display:block;
+  padding:14px 18px;
+  color:#fff;
+  text-decoration:none;
+}
+.sidebar a:hover{
+  background:#333;
+}
+
+/* content */
+.content{
+  margin-top:100px;
+  display:flex;
+  justify-content:center;
+}
+.card{
+  background:rgba(0,0,0,.7);
+  padding:40px;
+  border-radius:12px;
+  text-align:center;
+  width:90%;
+  max-width:420px;
+}
+.card h1{
+  font-size:38px;
+  margin-bottom:24px;
+}
+button{
+  width:220px;
+  padding:14px;
+  margin:8px 0;
+  font-size:16px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+.learn{background:#00bcd4}
+.test{background:#4caf50}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <a href="index.html">หน้าหลัก</a>
+  <a href="login.html">เข้าสู่ระบบ</a>
+  <a href="learn.html">เรียนรู้ Coding</a>
+  <a href="about.html">ผู้จัดทำ</a>
+</div>
+
+<div class="content">
+  <div class="card">
+    <h1>Coding Codex</h1>
+
+    <button class="learn" onclick="location.href='learn.html'">
+      เรียนรู้ Coding
+    </button>
+
+    <button class="test" onclick="location.href='test.html'">
+      ทดสอบ Coding
+    </button>
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Login | Coding Codex</title>
+
+<style>
+/* ===== reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: monospace;
+}
+
+/* ===== background grid ===== */
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+    #0b0f14;
+  background-size: 40px 40px;
+  color: white;
+}
+
+/* ===== navbar ===== */
+.navbar {
+  height: 50px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.menu-btn {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ===== sidebar ===== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -220px;
+  width: 220px;
+  height: 100%;
+  background: #111;
+  padding-top: 60px;
+  transition: 0.3s;
+}
+
+.sidebar.show {
+  left: 0;
+}
+
+.sidebar a {
+  display: block;
+  padding: 14px 18px;
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  background: #333;
+}
+
+/* ===== content ===== */
+.content {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.login-box {
+  background: rgba(0,0,0,0.6);
+  padding: 30px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+}
+
+.login-box h1 {
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: none;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  background: #00bcd4;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  opacity: 0.85;
+}
+
+.note {
+  margin-top: 10px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- navbar -->
+<div class="navbar">
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</div>
+
+<!-- sidebar -->
+<div class="sidebar" id="sidebar">
+  <a href="index.html">หน้าหลัก</a>
+  <a href="login.html">เข้าสู่ระบบ</a>
+  <a href="learn.html">เรียนรู้ Coding</a>
+  <a href="about.html">ผู้จัดทำ</a>
+</div>
+
+<!-- content -->
+<div class="content">
+  <div class="login-box">
+    <h1>เข้าสู่ระบบ</h1>
+
+    <input type="text" placeholder="ชื่อผู้ใช้">
+    <input type="password" placeholder="รหัสผ่าน">
+
+    <button onclick="fakeLogin()">เข้าสู่ระบบ</button>
+
+    <div class="note">
+      * ระบบนี้เป็นตัวอย่าง ยังไม่เชื่อมฐานข้อมูล
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById("sidebar").classList.toggle("show");
+}
+
+function fakeLogin() {
+  alert("ล็อกอินสำเร็จ");
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

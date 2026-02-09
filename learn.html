@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เรียนรู้ Coding | Coding Codex</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:monospace;}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px),
+    #0b0f14;
+  background-size:40px 40px;
+  color:#fff;
+}
+
+.navbar{
+  height:50px;
+  background:#000;
+  display:flex;
+  align-items:center;
+  padding:0 16px;
+}
+.menu-btn{font-size:22px;cursor:pointer;}
+
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-220px;
+  width:220px;
+  height:100%;
+  background:#111;
+  padding-top:60px;
+  transition:.3s;
+}
+.sidebar.show{left:0;}
+.sidebar a{
+  display:block;
+  padding:14px 18px;
+  color:#fff;
+  text-decoration:none;
+}
+.sidebar a:hover{background:#333;}
+
+.main{
+  margin-top:70px;
+  max-width:1200px;
+  margin-left:auto;
+  margin-right:auto;
+  display:flex;
+  gap:10px;
+  padding:10px;
+}
+
+.topics{
+  width:240px;
+  background:rgba(0,0,0,.7);
+  border-radius:10px;
+  padding:10px;
+  max-height:80vh;
+  overflow:auto;
+}
+
+.topics button{
+  width:100%;
+  background:none;
+  border:none;
+  color:#fff;
+  text-align:left;
+  padding:10px;
+  cursor:pointer;
+  border-radius:6px;
+}
+.topics button:hover{background:#333;}
+
+.content{
+  flex:1;
+  background:rgba(0,0,0,.7);
+  border-radius:10px;
+  padding:20px;
+}
+
+.content h2{color:#00bcd4;margin-bottom:10px;}
+.code-box{
+  background:#0d1117;
+  border:1px solid #30363d;
+  border-radius:8px;
+  padding:12px;
+  margin-top:10px;
+}
+code{color:#c9d1d9;}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <a href="index.html">หน้าหลัก</a>
+  <a href="login.html">เข้าสู่ระบบ</a>
+  <a href="learn.html">เรียนรู้ Coding</a>
+  <a href="about.html">ผู้จัดทำ</a>
+</div>
+
+<div class="main">
+
+<div class="topics">
+  <button onclick="show(1)">HTML คืออะไร</button>
+  <button onclick="show(2)">โครงสร้าง HTML</button>
+  <button onclick="show(3)">h1 - h6</button>
+  <button onclick="show(4)">p</button>
+  <button onclick="show(5)">br</button>
+  <button onclick="show(6)">hr</button>
+  <button onclick="show(7)">a</button>
+  <button onclick="show(8)">img</button>
+  <button onclick="show(9)">button</button>
+  <button onclick="show(10)">input</button>
+  <button onclick="show(11)">form</button>
+  <button onclick="show(12)">div</button>
+  <button onclick="show(13)">span</button>
+  <button onclick="show(14)">ul</button>
+  <button onclick="show(15)">ol</button>
+  <button onclick="show(16)">table</button>
+  <button onclick="show(17)">สีตัวอักษร</button>
+  <button onclick="show(18)">ขนาดตัวอักษร</button>
+  <button onclick="show(19)">จัดตำแหน่ง</button>
+  <button onclick="show(20)">Comment</button>
+</div>
+
+<div class="content" id="c">
+  <h2>HTML คืออะไร</h2>
+  <p>HTML คือภาษาที่ใช้สร้างโครงสร้างของเว็บไซต์</p>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("show");
+}
+
+function show(n){
+  const c = document.getElementById("c");
+
+  const data = [
+    {},
+    {
+      title:"HTML คืออะไร",
+      text:"HTML คือภาษาพื้นฐานที่ใช้สร้างโครงสร้างของเว็บไซต์ เช่น ข้อความ รูปภาพ ปุ่ม และลิงก์",
+      code:""
+    },
+    {
+      title:"โครงสร้าง HTML",
+      text:"โครงสร้างพื้นฐานของไฟล์ HTML ทุกไฟล์จะต้องมี head และ body",
+      code:`&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;&lt;/head&gt;
+  &lt;body&gt;&lt;/body&gt;
+&lt;/html&gt;`
+    },
+    {
+      title:"แท็ก h1 - h6",
+      text:"ใช้สำหรับสร้างหัวข้อ โดย h1 ใหญ่ที่สุด และ h6 เล็กที่สุด",
+      code:`&lt;h1&gt;หัวข้อใหญ่&lt;/h1&gt;
+&lt;h2&gt;หัวข้อรอง&lt;/h2&gt;`
+    },
+    {
+      title:"แท็ก p",
+      text:"ใช้สำหรับแสดงข้อความหรือย่อหน้าในหน้าเว็บ",
+      code:`&lt;p&gt;นี่คือข้อความ&lt;/p&gt;`
+    },
+    {
+      title:"แท็ก br",
+      text:"ใช้ขึ้นบรรทัดใหม่โดยไม่ต้องสร้างย่อหน้าใหม่",
+      code:`บรรทัดแรก&lt;br&gt;บรรทัดที่สอง`
+    },
+    {
+      title:"แท็ก hr",
+      text:"ใช้สร้างเส้นคั่นแนวนอนในหน้าเว็บ",
+      code:`&lt;hr&gt;`
+    },
+    {
+      title:"แท็ก a (ลิงก์)",
+      text:"ใช้สร้างลิงก์ไปยังหน้าอื่นหรือเว็บไซต์อื่น",
+      code:`&lt;a href="index.html"&gt;กลับหน้าหลัก&lt;/a&gt;`
+    },
+    {
+      title:"แท็ก img",
+      text:"ใช้แสดงรูปภาพบนเว็บไซต์",
+      code:`&lt;img src="image.png" alt="รูปภาพ"&gt;`
+    },
+    {
+      title:"แท็ก button",
+      text:"ใช้สร้างปุ่มให้ผู้ใช้กด",
+      code:`&lt;button&gt;กดที่นี่&lt;/button&gt;`
+    },
+    {
+      title:"แท็ก input",
+      text:"ใช้รับข้อมูลจากผู้ใช้ เช่น ชื่อหรือรหัสผ่าน",
+      code:`&lt;input type="text"&gt;`
+    },
+    {
+      title:"แท็ก form",
+      text:"ใช้รวม input หลาย ๆ ตัวเพื่อส่งข้อมูล",
+      code:`&lt;form&gt;
+  &lt;input type="text"&gt;
+&lt;/form&gt;`
+    },
+    {
+      title:"แท็ก div",
+      text:"ใช้เป็นกล่องสำหรับจัดกลุ่มเนื้อหา",
+      code:`&lt;div&gt;เนื้อหา&lt;/div&gt;`
+    },
+    {
+      title:"แท็ก span",
+      text:"ใช้ครอบข้อความสั้น ๆ ภายในบรรทัดเดียว",
+      code:`&lt;span&gt;ข้อความ&lt;/span&gt;`
+    },
+    {
+      title:"ul (รายการไม่เรียงลำดับ)",
+      text:"ใช้สร้างรายการแบบจุด",
+      code:`&lt;ul&gt;
+  &lt;li&gt;รายการ&lt;/li&gt;
+&lt;/ul&gt;`
+    },
+    {
+      title:"ol (รายการเรียงลำดับ)",
+      text:"ใช้สร้างรายการแบบมีตัวเลข",
+      code:`&lt;ol&gt;
+  &lt;li&gt;รายการ&lt;/li&gt;
+&lt;/ol&gt;`
+    },
+    {
+      title:"table",
+      text:"ใช้สร้างตารางข้อมูล",
+      code:`&lt;table&gt;
+  &lt;tr&gt;&lt;td&gt;ข้อมูล&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;`
+    },
+    {
+      title:"สีตัวอักษร",
+      text:"สามารถกำหนดสีตัวอักษรได้ด้วย style",
+      code:`&lt;p style="color:red"&gt;ข้อความ&lt;/p&gt;`
+    },
+    {
+      title:"ขนาดตัวอักษร",
+      text:"สามารถปรับขนาดตัวอักษรได้ด้วย font-size",
+      code:`&lt;p style="font-size:20px"&gt;ข้อความ&lt;/p&gt;`
+    },
+    {
+      title:"การจัดตำแหน่ง",
+      text:"ใช้ text-align เพื่อจัดตำแหน่งข้อความ",
+      code:`&lt;p style="text-align:center"&gt;ข้อความ&lt;/p&gt;`
+    },
+    {
+      title:"HTML Comment",
+      text:"ใช้สำหรับเขียนข้อความอธิบายโค้ด โดยจะไม่แสดงบนหน้าเว็บ",
+      code:`&lt;!-- นี่คือคอมเมนต์ --&gt;`
+    }
+  ];
+
+  c.innerHTML = `
+    <h2>${data[n].title}</h2>
+    <p>${data[n].text}</p>
+    ${data[n].code ? `<div class="code-box"><code>${data[n].code}</code></div>` : ""}
+  `;
+}
+</script>
+
+</body>
+</html>
